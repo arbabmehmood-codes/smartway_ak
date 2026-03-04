@@ -1,0 +1,58 @@
+{% extends "base_website.html" %}
+
+{% block title %}{{ route.departure_point }} to {{ route.arrival_point }} - SmartWAY AK{% endblock %}
+
+{% block content %}
+<div class="route-detail-hero">
+  <div class="route-detail-route">
+    <span class="route-detail-from">{{ route.departure_point }}</span>
+    <span class="route-detail-arrow">→</span>
+    <span class="route-detail-to">{{ route.arrival_point }}</span>
+  </div>
+  <div class="route-detail-info">
+    <div class="route-detail-item">
+      <span class="route-detail-label">Departure</span>
+      <span class="route-detail-value">{{ route.departure_time }}</span>
+    </div>
+    <div class="route-detail-item">
+      <span class="route-detail-label">Arrival</span>
+      <span class="route-detail-value">{{ route.arrival_time }}</span>
+    </div>
+    <div class="route-detail-item route-detail-fare">
+      <span class="route-detail-label">Fare</span>
+      <span class="route-detail-value">Rs. {{ route.fare }}</span>
+    </div>
+  </div>
+</div>
+
+<div class="section-header" style="text-align: left; margin-top: 2rem;">
+  <h2>Available Vehicles</h2>
+  <p>Select a vehicle to book your seat</p>
+</div>
+
+{% if vehicles %}
+<div class="vehicles-grid">
+  {% for v in vehicles %}
+  <div class="vehicle-card">
+    <div class="vehicle-card-header">
+      <span class="vehicle-type-icon">{% if v.vehicle_type == 'BUS' %}🚌{% elif v.vehicle_type == 'HIACE' %}🚐{% else %}🚗{% endif %}</span>
+      <h3>{{ v.vehicle_number }}</h3>
+      <span class="vehicle-type-badge">{{ v.get_vehicle_type_display }}</span>
+    </div>
+    <p class="vehicle-seats">{{ v.total_seats }} seats available</p>
+    {% if user.is_authenticated %}
+    <a href="{% url 'bookings:book_seat' route.pk v.pk %}" class="btn btn-vehicle">Book Seat</a>
+    {% else %}
+    <a href="{% url 'accounts:login' %}?next={% url 'bookings:book_seat' route.pk v.pk %}" class="btn btn-vehicle">Login to Book</a>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state empty-state-enhanced">
+  <div class="empty-icon">🚐</div>
+  <h3>No vehicles available</h3>
+  <p>No vehicles are currently assigned to this route.</p>
+</div>
+{% endif %}
+{% endblock %}

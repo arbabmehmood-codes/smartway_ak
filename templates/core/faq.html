@@ -1,0 +1,39 @@
+{% extends "base_website.html" %}
+
+{% block title %}FAQ - SmartWAY AK{% endblock %}
+
+{% block content %}
+<div class="page-hero page-hero-enhanced">
+  <h1>Frequently Asked Questions</h1>
+  <p>Find answers to common questions about our services</p>
+</div>
+
+<div class="page-content">
+  <div class="faq-list faq-list-enhanced">
+    <div class="faq-item faq-item-enhanced">
+      <div class="faq-q">How do I book a seat?</div>
+      <p>Register or login to your account, browse available routes, select your travel date and vehicle, then choose your preferred seat. Complete the booking and you'll receive a confirmation.</p>
+    </div>
+    <div class="faq-item faq-item-enhanced">
+      <div class="faq-q">Can I cancel my booking?</div>
+      <p>Yes. Go to "My Bookings" in your account, find the booking you want to cancel, and click the Cancel button. Cancellations are free up to 24 hours before departure.</p>
+    </div>
+    <div class="faq-item faq-item-enhanced">
+      <div class="faq-q">How do I pay for my ticket?</div>
+      <p>Currently we support cash payment at the time of travel. Pay the driver or conductor when you board. Online payment options are coming soon.</p>
+    </div>
+    <div class="faq-item faq-item-enhanced">
+      <div class="faq-q">What routes do you cover?</div>
+      <p>We cover major routes across Azad Kashmir including Rawalakot, Bagh, Muzaffarabad, Mirpur, Kotli, and connections to Islamabad. Check our Routes & Schedule page for the full list.</p>
+    </div>
+    <div class="faq-item faq-item-enhanced">
+      <div class="faq-q">How can I change my travel date?</div>
+      <p>Please cancel your existing booking and make a new booking for your preferred date. Contact us if you need assistance.</p>
+    </div>
+    <div class="faq-item faq-item-enhanced">
+      <div class="faq-q">Is my personal information secure?</div>
+      <p>Yes. We take privacy seriously. Your data is protected and we never share your information with third parties. See our <a href="{% url 'core:privacy' %}">Privacy Policy</a> for details.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

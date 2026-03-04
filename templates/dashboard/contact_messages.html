@@ -1,0 +1,38 @@
+{% extends "base_dashboard.html" %}
+
+{% block title %}Contact Messages - SmartWAY AK Admin{% endblock %}
+{% block page_title %}Contact Messages{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-header">Messages from Contact Form</div>
+  <div class="table-wrapper">
+    {% if messages_list %}
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Subject</th>
+          <th>Message</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for m in messages_list %}
+        <tr>
+          <td>{{ m.created_at|date:"M d, Y H:i" }}</td>
+          <td>{{ m.name }}</td>
+          <td>{{ m.email }}</td>
+          <td>{{ m.subject }}</td>
+          <td>{{ m.message|truncatewords:15 }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">No messages yet.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

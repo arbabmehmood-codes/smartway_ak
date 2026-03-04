@@ -1,0 +1,62 @@
+{% extends "base_website.html" %}
+
+{% block title %}Book Seat - SmartWAY AK{% endblock %}
+
+{% block content %}
+<div class="page-hero page-hero-enhanced page-hero-compact">
+  <h1>{{ route.departure_point }} → {{ route.arrival_point }}</h1>
+  <p>{{ vehicle.vehicle_number }} ({{ vehicle.get_vehicle_type_display }}) • Rs. {{ route.fare }}</p>
+</div>
+
+<div class="booking-form-card">
+  <form method="post" class="booking-form">
+    {% csrf_token %}
+    <div class="form-group">
+      <label for="travel_date">Travel Date</label>
+      <input type="date" id="travel_date" name="travel_date" required class="input-enhanced">
+    </div>
+    <div class="form-group">
+      <label>Select Your Seat ({{ vehicle.total_seats }} total)</label>
+      <p class="seat-hint">Gray seats are already booked. Select an available seat.</p>
+      <div class="seats-grid seats-grid-enhanced">
+        {% for seat in seats %}
+        <button type="button" class="seat-btn seat-btn-enhanced" data-seat="{{ seat }}" {% if seat in booked_seats %}disabled title="Already booked"{% endif %}>
+          {{ seat }}
+        </button>
+        {% endfor %}
+      </div>
+      <input type="hidden" name="seat_number" id="seat_number" required>
+    </div>
+    <button type="submit" class="btn-primary btn-primary-large">Confirm Booking — Rs. {{ route.fare }}</button>
+  </form>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('travel_date').setAttribute('min', today);
+
+  const dateInput = document.getElementById('travel_date');
+  const seatInput = document.getElementById('seat_number');
+  const seatBtns = document.querySelectorAll('.seat-btn:not([disabled])');
+
+  seatBtns.forEach(btn => {
+    btn.addEventListener('click', function() {
+      seatBtns.forEach(b => b.classList.remove('selected'));
+      this.classList.add('selected');
+      seatInput.value = this.dataset.seat;
+    });
+  });
+
+  dateInput.addEventListener('change', function() {
+    window.location.href = '?date=' + this.value;
+  });
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const dateParam = urlParams.get('date');
+  if (dateParam) {
+    dateInput.value = dateParam;
+  }
+});
+</script>
+{% endblock %}

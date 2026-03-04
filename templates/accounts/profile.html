@@ -1,0 +1,28 @@
+{% extends "base_website.html" %}
+
+{% block title %}Profile - SmartWAY AK{% endblock %}
+
+{% block content %}
+<div class="page-hero page-hero-enhanced">
+  <h1>My Profile</h1>
+  <p>Your account information</p>
+</div>
+
+<div class="profile-card">
+  <div class="profile-avatar">{{ user.username|slice:":1"|upper }}</div>
+  <div class="profile-details">
+    <div class="profile-row">
+      <span class="profile-label">Username</span>
+      <span class="profile-value">{{ user.username }}</span>
+    </div>
+    <div class="profile-row">
+      <span class="profile-label">Email</span>
+      <span class="profile-value">{{ user.email|default:"Not set" }}</span>
+    </div>
+    <div class="profile-row">
+      <span class="profile-label">Phone</span>
+      <span class="profile-value">{{ user.phone|default:"Not set" }}</span>
+    </div>
+  </div>
+</div>
+{% endblock %}

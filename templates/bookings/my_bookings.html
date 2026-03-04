@@ -1,0 +1,48 @@
+{% extends "base_website.html" %}
+
+{% block title %}My Bookings - SmartWAY AK{% endblock %}
+
+{% block content %}
+<div class="page-hero page-hero-enhanced">
+  <h1>My Bookings</h1>
+  <p>View and manage your travel bookings</p>
+</div>
+
+{% if bookings %}
+<div class="bookings-list">
+  {% for b in bookings %}
+  <div class="booking-card">
+    <div class="booking-card-main">
+      <div class="booking-route">
+        <span class="booking-from">{{ b.route.departure_point }}</span>
+        <span class="booking-arrow">→</span>
+        <span class="booking-to">{{ b.route.arrival_point }}</span>
+      </div>
+      <div class="booking-details">
+        <span>🚌 {{ b.vehicle.vehicle_number }}</span>
+        <span>Seat {{ b.seat_number }}</span>
+        <span>{{ b.travel_date }}</span>
+      </div>
+    </div>
+    <div class="booking-card-side">
+      <span class="badge badge-{% if b.status == 'CONFIRMED' %}success{% elif b.status == 'CANCELLED' %}danger{% else %}warning{% endif %}">
+        {{ b.get_status_display }}
+      </span>
+      {% if b.status != 'CANCELLED' and b.travel_date >= today %}
+      <form action="{% url 'bookings:cancel' b.pk %}" method="post" class="booking-cancel-form">
+        {% csrf_token %}
+        <button type="submit" class="btn-cancel" onclick="return confirm('Cancel this booking?');">Cancel</button>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state empty-state-enhanced">
+  <div class="empty-icon">📋</div>
+  <h3>No bookings yet</h3>
+  <p>You haven't made any bookings. <a href="{% url 'routes:list' %}">Browse routes</a> to book your seat.</p>
+</div>
+{% endif %}
+{% endblock %}

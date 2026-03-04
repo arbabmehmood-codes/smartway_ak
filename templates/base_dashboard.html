@@ -1,0 +1,61 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}SmartWAY AK Admin{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+</head>
+<body>
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="{% url 'dashboard:index' %}" class="brand">
+          <h1>SmartWAY AK</h1>
+        </a>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="{% url 'dashboard:index' %}" class="{% if request.resolver_match.url_name == 'index' %}active{% endif %}">
+          <span class="icon">📊</span> Dashboard
+        </a>
+        <a href="{% url 'dashboard:routes' %}" class="{% if 'route' in request.resolver_match.url_name %}active{% endif %}">
+          <span class="icon">🛣️</span> Routes
+        </a>
+        <a href="{% url 'dashboard:vehicles' %}" class="{% if 'vehicle' in request.resolver_match.url_name %}active{% endif %}">
+          <span class="icon">🚌</span> Vehicles
+        </a>
+        <a href="{% url 'dashboard:bookings' %}" class="{% if request.resolver_match.url_name == 'bookings' %}active{% endif %}">
+          <span class="icon">📋</span> Bookings
+        </a>
+        <a href="{% url 'dashboard:passengers' %}" class="{% if request.resolver_match.url_name == 'passengers' %}active{% endif %}">
+          <span class="icon">👥</span> Passengers
+        </a>
+        <a href="{% url 'dashboard:messages' %}" class="{% if request.resolver_match.url_name == 'messages' %}active{% endif %}">
+          <span class="icon">✉️</span> Messages
+        </a>
+      </nav>
+    </aside>
+    <main class="main-content">
+      <div class="header-bar">
+        <h2>{% block page_title %}Dashboard{% endblock %}</h2>
+        <div class="user-menu">
+          <span>{{ user.username }}</span>
+          <form action="{% url 'dashboard:logout' %}" method="post" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" class="btn-logout">Logout</button>
+          </form>
+        </div>
+      </div>
+      {% if messages %}
+      <ul class="messages" style="margin: 0 0 1rem 0; padding: 0; list-style: none;">
+        {% for message in messages %}
+        <li style="padding: 0.75rem 1rem; border-radius: 8px; margin-bottom: 0.5rem; font-size: 0.9rem; background: #D1FAE5; color: var(--success);">{{ message }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,53 @@
+{% extends "base_dashboard.html" %}
+
+{% block title %}Vehicles - SmartWAY AK Admin{% endblock %}
+{% block page_title %}Vehicles{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+    <span>All Vehicles</span>
+    <a href="{% url 'dashboard:vehicle_add' %}" class="btn btn-primary" style="padding: 0.5rem 1rem; background: var(--primary); color: white; text-decoration: none; border-radius: 8px; font-size: 0.9rem;">+ Add Vehicle</a>
+  </div>
+  <div class="table-wrapper">
+    {% if vehicles %}
+    <table>
+      <thead>
+        <tr>
+          <th>Vehicle Number</th>
+          <th>Type</th>
+          <th>Seats</th>
+          <th>Route</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for v in vehicles %}
+        <tr>
+          <td>{{ v.vehicle_number }}</td>
+          <td>{{ v.get_vehicle_type_display }}</td>
+          <td>{{ v.total_seats }}</td>
+          <td>{% if v.route %}{{ v.route.departure_point }} → {{ v.route.arrival_point }}{% else %}—{% endif %}</td>
+          <td>
+            <span class="badge badge-{% if v.is_active %}success{% else %}danger{% endif %}">
+              {{ v.is_active|yesno:"Active,Inactive" }}
+            </span>
+          </td>
+          <td>
+            <a href="{% url 'dashboard:vehicle_edit' v.pk %}" style="margin-right: 0.5rem; color: var(--secondary); text-decoration: none;">Edit</a>
+            <form action="{% url 'dashboard:vehicle_delete' v.pk %}" method="post" style="display: inline;">
+              {% csrf_token %}
+              <button type="submit" style="background: none; border: none; color: var(--danger); cursor: pointer; padding: 0;" onclick="return confirm('Delete this vehicle?');">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">No vehicles added yet.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

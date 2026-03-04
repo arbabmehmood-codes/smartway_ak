@@ -1,0 +1,106 @@
+{% extends "base_website.html" %}
+
+{% block title %}SmartWAY AK - Book Your Journey{% endblock %}
+
+{% block content %}
+<section class="hero-home animate-on-load">
+  <div class="hero-content">
+    <span class="hero-badge">Trusted Transport Across Kashmir</span>
+    <h1>Book Your Seat.<br>Travel With Confidence.</h1>
+    <p class="hero-desc">Safe, comfortable, and affordable travel across Azad Kashmir. Rawalakot, Muzaffarabad, Islamabad & more.</p>
+    <a href="{% url 'routes:list' %}" class="hero-cta">
+      <span>Browse Routes</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+  <div class="hero-features">
+    <div class="hero-feature">
+      <span class="hero-feature-icon">✓</span>
+      <span>Easy Online Booking</span>
+    </div>
+    <div class="hero-feature">
+      <span class="hero-feature-icon">✓</span>
+      <span>Transparent Fares</span>
+    </div>
+    <div class="hero-feature">
+      <span class="hero-feature-icon">✓</span>
+      <span>Safe & Comfortable</span>
+    </div>
+  </div>
+</section>
+
+<section class="stats-bar animate-on-load animate-delay-1">
+  <div class="stats-bar-inner">
+    <div class="stat-item">
+      <span class="stat-num">500+</span>
+      <span class="stat-label">Happy Travelers</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-num">16+</span>
+      <span class="stat-label">Routes</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-num">24/7</span>
+      <span class="stat-label">Booking</span>
+    </div>
+  </div>
+</section>
+
+<section class="section-routes animate-on-load animate-delay-2">
+  <div class="section-header">
+    <h2>Popular Routes</h2>
+    <p>Choose your destination and book in minutes</p>
+  </div>
+  {% if routes %}
+  <div class="routes-grid routes-grid-home">
+    {% for r in routes %}
+    <a href="{% url 'routes:detail' r.pk %}" class="route-card route-card-enhanced">
+      <div class="route-card-icon">🚌</div>
+      <h3>{{ r.departure_point }} → {{ r.arrival_point }}</h3>
+      <div class="route-card-meta">
+        <span>🕐 {{ r.departure_time }} - {{ r.arrival_time }}</span>
+      </div>
+      <div class="route-card-footer">
+        <span class="route-fare">Rs. {{ r.fare }}</span>
+        <span class="route-card-link">View & Book →</span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  <div class="section-cta">
+    <a href="{% url 'routes:list' %}" class="btn-view-all">View All Routes</a>
+  </div>
+  {% else %}
+  <div class="empty-state empty-state-enhanced">
+    <div class="empty-icon">🚐</div>
+    <h3>No routes available</h3>
+    <p>Check back soon for new routes across Kashmir.</p>
+  </div>
+  {% endif %}
+</section>
+
+<section class="section-why animate-on-load animate-delay-4">
+  <div class="section-header">
+    <h2>Why SmartWAY AK?</h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">📱</div>
+      <h4>Book Online</h4>
+      <p>Reserve your seat 24/7 from anywhere. No queues.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">💰</div>
+      <h4>Best Fares</h4>
+      <p>Clear pricing with no hidden charges.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🛡️</div>
+      <h4>Safe Travel</h4>
+      <p>Well-maintained vehicles & experienced drivers.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

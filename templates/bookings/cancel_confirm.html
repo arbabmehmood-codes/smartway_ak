@@ -1,0 +1,23 @@
+{% extends "base_website.html" %}
+
+{% block title %}Cancel Booking - SmartWAY AK{% endblock %}
+
+{% block content %}
+<div class="page-hero page-hero-enhanced page-hero-compact" style="background: linear-gradient(135deg, #B91C1C 0%, #EF4444 100%);">
+  <h1>Cancel Booking #{{ booking.id }}</h1>
+  <p>Are you sure you want to cancel this booking?</p>
+</div>
+
+<div class="cancel-confirm-card">
+  <div class="cancel-booking-details">
+    <p><strong>Route:</strong> {{ booking.route.departure_point }} → {{ booking.route.arrival_point }}</p>
+    <p><strong>Vehicle:</strong> {{ booking.vehicle.vehicle_number }} | <strong>Seat:</strong> {{ booking.seat_number }}</p>
+    <p><strong>Travel Date:</strong> {{ booking.travel_date }}</p>
+  </div>
+  <form method="post" class="cancel-form">
+    {% csrf_token %}
+    <button type="submit" class="btn-danger" style="padding: 0.75rem 1.5rem;">Confirm Cancellation</button>
+    <a href="{% url 'bookings:my_bookings' %}" class="btn-back">Back to Bookings</a>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base_dashboard.html" %}
+
+{% block title %}Routes - SmartWAY AK Admin{% endblock %}
+{% block page_title %}Routes & Schedule{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+    <span>All Routes</span>
+    <a href="{% url 'dashboard:route_add' %}" class="btn btn-primary" style="padding: 0.5rem 1rem; background: var(--primary); color: white; text-decoration: none; border-radius: 8px; font-size: 0.9rem;">+ Add Route</a>
+  </div>
+  <div class="table-wrapper">
+    {% if routes %}
+    <table>
+      <thead>
+        <tr>
+          <th>Route</th>
+          <th>Departure</th>
+          <th>Arrival</th>
+          <th>Fare (Rs.)</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in routes %}
+        <tr>
+          <td>{{ r.departure_point }} → {{ r.arrival_point }}</td>
+          <td>{{ r.departure_time }}</td>
+          <td>{{ r.arrival_time }}</td>
+          <td>{{ r.fare }}</td>
+          <td>
+            <span class="badge badge-{% if r.is_active %}success{% else %}danger{% endif %}">
+              {{ r.is_active|yesno:"Active,Inactive" }}
+            </span>
+          </td>
+          <td>
+            <a href="{% url 'dashboard:route_edit' r.pk %}" style="margin-right: 0.5rem; color: var(--secondary); text-decoration: none;">Edit</a>
+            <form action="{% url 'dashboard:route_delete' r.pk %}" method="post" style="display: inline;">
+              {% csrf_token %}
+              <button type="submit" style="background: none; border: none; color: var(--danger); cursor: pointer; padding: 0;" onclick="return confirm('Delete this route?');">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">No routes added yet.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

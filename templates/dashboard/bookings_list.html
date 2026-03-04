@@ -1,0 +1,46 @@
+{% extends "base_dashboard.html" %}
+
+{% block title %}Bookings - SmartWAY AK Admin{% endblock %}
+{% block page_title %}Bookings{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-header">All Bookings</div>
+  <div class="table-wrapper">
+    {% if bookings %}
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Passenger</th>
+          <th>Route</th>
+          <th>Vehicle</th>
+          <th>Seat</th>
+          <th>Travel Date</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for b in bookings %}
+        <tr>
+          <td>#{{ b.id }}</td>
+          <td>{{ b.passenger.username }}</td>
+          <td>{{ b.route.departure_point }} → {{ b.route.arrival_point }}</td>
+          <td>{{ b.vehicle.vehicle_number }}</td>
+          <td>{{ b.seat_number }}</td>
+          <td>{{ b.travel_date }}</td>
+          <td>
+            <span class="badge badge-{% if b.status == 'CONFIRMED' %}success{% elif b.status == 'CANCELLED' %}danger{% elif b.status == 'COMPLETED' %}info{% else %}warning{% endif %}">
+              {{ b.get_status_display }}
+            </span>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">No bookings yet.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

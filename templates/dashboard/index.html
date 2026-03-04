@@ -1,0 +1,69 @@
+{% extends "base_dashboard.html" %}
+
+{% block title %}Dashboard - SmartWAY AK Admin{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-value">{{ total_bookings }}</div>
+    <div class="stat-label">Total Bookings</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">Rs. {{ total_revenue|floatformat:0 }}</div>
+    <div class="stat-label">Total Revenue</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">{{ total_passengers }}</div>
+    <div class="stat-label">Passengers</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">{{ total_routes }}</div>
+    <div class="stat-label">Active Routes</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">{{ total_vehicles }}</div>
+    <div class="stat-label">Active Vehicles</div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">Recent Bookings</div>
+  <div class="table-wrapper">
+    {% if recent_bookings %}
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Passenger</th>
+          <th>Route</th>
+          <th>Vehicle</th>
+          <th>Seat</th>
+          <th>Date</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for b in recent_bookings %}
+        <tr>
+          <td>#{{ b.id }}</td>
+          <td>{{ b.passenger.username }}</td>
+          <td>{{ b.route.departure_point }} → {{ b.route.arrival_point }}</td>
+          <td>{{ b.vehicle.vehicle_number }}</td>
+          <td>{{ b.seat_number }}</td>
+          <td>{{ b.travel_date }}</td>
+          <td>
+            <span class="badge badge-{% if b.status == 'CONFIRMED' %}success{% elif b.status == 'CANCELLED' %}danger{% else %}warning{% endif %}">
+              {{ b.get_status_display }}
+            </span>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">No bookings yet.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

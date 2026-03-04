@@ -1,0 +1,34 @@
+{% extends "base_website.html" %}
+
+{% block title %}Routes & Schedule - SmartWAY AK{% endblock %}
+
+{% block content %}
+<div class="page-hero page-hero-enhanced">
+  <h1>Routes & Schedule</h1>
+  <p>Choose your destination and book your seat</p>
+</div>
+
+{% if routes %}
+<div class="routes-grid routes-grid-list">
+  {% for r in routes %}
+  <a href="{% url 'routes:detail' r.pk %}" class="route-card route-card-link">
+    <div class="route-card-icon">🚌</div>
+    <h3>{{ r.departure_point }} → {{ r.arrival_point }}</h3>
+    <div class="route-card-meta">
+      <span>🕐 {{ r.departure_time }} - {{ r.arrival_time }}</span>
+    </div>
+    <div class="route-card-footer">
+      <span class="route-fare">Rs. {{ r.fare }}</span>
+      <span class="route-card-arrow">View & Book →</span>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state empty-state-enhanced">
+  <div class="empty-icon">🛣️</div>
+  <h3>No routes available</h3>
+  <p>Check back soon for new routes across Kashmir.</p>
+</div>
+{% endif %}
+{% endblock %}

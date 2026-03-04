@@ -1,0 +1,30 @@
+{% extends "base_website.html" %}
+
+{% block title %}Login - SmartWAY AK{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper auth-wrapper-enhanced">
+  <div class="auth-card auth-card-enhanced">
+    <div class="auth-card-header">
+      <h1>Welcome Back</h1>
+      <p class="subtitle">Sign in to book seats and manage your bookings</p>
+    </div>
+    {% if error %}
+    <div class="auth-error">{{ error }}</div>
+    {% endif %}
+    <form method="post" class="auth-form">
+      {% csrf_token %}
+      <div class="form-group">
+        <label for="id_username">Username</label>
+        {{ form.username }}
+      </div>
+      <div class="form-group">
+        <label for="id_password">Password</label>
+        {{ form.password }}
+      </div>
+      <button type="submit" class="btn-primary btn-primary-block">Login</button>
+    </form>
+    <p class="auth-link">Don't have an account? <a href="{% url 'accounts:register' %}">Create one</a></p>
+  </div>
+</div>
+{% endblock %}

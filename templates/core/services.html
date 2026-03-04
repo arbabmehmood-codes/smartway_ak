@@ -1,0 +1,76 @@
+{% extends "base_website.html" %}
+
+{% block title %}Our Services - SmartWAY AK{% endblock %}
+
+{% block content %}
+<div class="page-hero page-hero-enhanced">
+  <h1>Our Services</h1>
+  <p>Comprehensive transport solutions across Kashmir</p>
+</div>
+
+<div class="page-content page-content-wide">
+  <div class="services-grid services-grid-enhanced">
+    <div class="service-card service-card-enhanced">
+      <div class="service-card-inner">
+        <div class="service-icon">🚌</div>
+        <h3>Bus Services</h3>
+        <p>Comfortable bus travel for longer routes. Ideal for group travel and inter-city journeys between Rawalakot, Muzaffarabad, Islamabad, and more.</p>
+      </div>
+    </div>
+    <div class="service-card service-card-enhanced">
+      <div class="service-card-inner">
+        <div class="service-icon">🚐</div>
+        <h3>Hiace Services</h3>
+        <p>Quick and convenient Hiace vans for medium-distance travel. Perfect for routes like Rawalakot–Bagh, Mirpur–Kotli with faster turnaround.</p>
+      </div>
+    </div>
+    <div class="service-card service-card-enhanced">
+      <div class="service-card-inner">
+        <div class="service-icon">🚗</div>
+        <h3>Van Services</h3>
+        <p>Smaller vans for shorter routes and less crowded travel. Great for local connections and flexible scheduling.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="content-section features-section">
+    <h2>Why Choose SmartWAY AK?</h2>
+    <div class="features-grid features-grid-enhanced">
+      <div class="feature-item feature-item-enhanced">
+        <span class="feature-icon">✓</span>
+        <div>
+          <strong>Online Booking</strong>
+          <p>Book your seat 24/7 from anywhere. No need to visit a counter.</p>
+        </div>
+      </div>
+      <div class="feature-item feature-item-enhanced">
+        <span class="feature-icon">✓</span>
+        <div>
+          <strong>Real-time Availability</strong>
+          <p>See available seats and routes in real time. No overbooking.</p>
+        </div>
+      </div>
+      <div class="feature-item feature-item-enhanced">
+        <span class="feature-icon">✓</span>
+        <div>
+          <strong>Transparent Fares</strong>
+          <p>Clear pricing with no hidden charges. Know the cost before you book.</p>
+        </div>
+      </div>
+      <div class="feature-item feature-item-enhanced">
+        <span class="feature-icon">✓</span>
+        <div>
+          <strong>Booking Management</strong>
+          <p>View, modify, or cancel your bookings easily from your account.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section cta-section-enhanced">
+    <h2>Ready to Travel?</h2>
+    <p>Browse our routes and book your seat today.</p>
+    <a href="{% url 'routes:list' %}" class="btn btn-large">View Routes & Book</a>
+  </section>
+</div>
+{% endblock %}

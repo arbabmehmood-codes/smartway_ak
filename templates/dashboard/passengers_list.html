@@ -1,0 +1,36 @@
+{% extends "base_dashboard.html" %}
+
+{% block title %}Passengers - SmartWAY AK Admin{% endblock %}
+{% block page_title %}Passengers{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-header">All Passengers</div>
+  <div class="table-wrapper">
+    {% if passengers %}
+    <table>
+      <thead>
+        <tr>
+          <th>Username</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Joined</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in passengers %}
+        <tr>
+          <td>{{ p.username }}</td>
+          <td>{{ p.email|default:"—" }}</td>
+          <td>{{ p.phone|default:"—" }}</td>
+          <td>{{ p.date_joined|date:"M d, Y" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">No passengers registered yet.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
